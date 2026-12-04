@@ -1,0 +1,3 @@
+Model,Configuration,Validation accuracy,Validation macro-F1,Trainable parameters,Training seconds,Inference ms / window
+TCN (HPO selected),"{'filters': 16, 'kernel_size': 3, 'dilations': (1, 2, 4, 8), 'dropout': 0.0, 'lr': 0.001}",0.9307745030843043,0.8675468266523043,7124,28.176686958999994,0.0748640986976862
+SimpleRNN (HPO selected),"{'units': (64, 32), 'dropout': 0.2, 'lr': 0.001}",0.864290610006854,0.7536974906504244,8676,14.05662349399995,0.10842164770389642

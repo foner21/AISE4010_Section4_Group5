@@ -1,0 +1,41 @@
+{
+  "d_model": 32,
+  "num_heads": 2,
+  "num_blocks": 2,
+  "ff_mult": 2,
+  "dropout": 0.0,
+  "lr": 0.003,
+  "lookback": 20,
+  "horizon": 2,
+  "seed": 42,
+  "feature_cols": [
+    "S1_Temp",
+    "S2_Temp",
+    "S3_Temp",
+    "S4_Temp",
+    "S1_Light",
+    "S2_Light",
+    "S3_Light",
+    "S4_Light",
+    "S1_Sound",
+    "S2_Sound",
+    "S3_Sound",
+    "S4_Sound",
+    "S5_CO2",
+    "S6_PIR",
+    "S7_PIR",
+    "hour_sin",
+    "hour_cos",
+    "dow_sin",
+    "dow_cos"
+  ],
+  "classes": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "validation_macro_f1": 0.8599984395495331,
+  "selection_metric": "validation_macro_f1",
+  "stopping_rule": "EarlyStopping(monitor=val_loss, patience=4, restore_best_weights=True)"
+}

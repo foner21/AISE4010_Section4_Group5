@@ -1,0 +1,60 @@
+{
+  "tcn_config": {
+    "filters": 16,
+    "kernel_size": 3,
+    "dilations": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "dropout": 0.0,
+    "lr": 0.001
+  },
+  "seeds": [
+    42,
+    7,
+    123
+  ],
+  "groups": {
+    "Temperature": [
+      "S1_Temp",
+      "S2_Temp",
+      "S3_Temp",
+      "S4_Temp"
+    ],
+    "Light": [
+      "S1_Light",
+      "S2_Light",
+      "S3_Light",
+      "S4_Light"
+    ],
+    "Sound": [
+      "S1_Sound",
+      "S2_Sound",
+      "S3_Sound",
+      "S4_Sound"
+    ],
+    "CO2": [
+      "S5_CO2"
+    ],
+    "PIR": [
+      "S6_PIR",
+      "S7_PIR"
+    ],
+    "Calendar": [
+      "hour_sin",
+      "hour_cos",
+      "dow_sin",
+      "dow_cos"
+    ],
+    "Past counts": [
+      "past_count"
+    ]
+  },
+  "noise_levels": [
+    0.25,
+    0.5,
+    1.0
+  ]
+}

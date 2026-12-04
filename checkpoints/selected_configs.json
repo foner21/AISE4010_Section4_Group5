@@ -1,0 +1,26 @@
+{
+  "best_grid_config": {
+    "filters": 16,
+    "lr": 0.01
+  },
+  "best_rnn_config": {
+    "units": [
+      64,
+      32
+    ],
+    "dropout": 0.2,
+    "lr": 0.001
+  },
+  "best_tcn_config": {
+    "filters": 16,
+    "kernel_size": 3,
+    "dilations": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "dropout": 0.0,
+    "lr": 0.001
+  }
+}

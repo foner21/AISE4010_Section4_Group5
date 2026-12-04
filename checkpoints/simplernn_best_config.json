@@ -1,0 +1,49 @@
+{
+  "units": [
+    64,
+    32
+  ],
+  "dropout": 0.2,
+  "lr": 0.001,
+  "model_name": "SimpleRNN (HPO selected)",
+  "model_file": "simplernn_best.keras",
+  "lookback": 20,
+  "horizon": 2,
+  "seed": 42,
+  "feature_columns": [
+    "S1_Temp",
+    "S2_Temp",
+    "S3_Temp",
+    "S4_Temp",
+    "S1_Light",
+    "S2_Light",
+    "S3_Light",
+    "S4_Light",
+    "S1_Sound",
+    "S2_Sound",
+    "S3_Sound",
+    "S4_Sound",
+    "S5_CO2",
+    "S6_PIR",
+    "S7_PIR",
+    "hour_sin",
+    "hour_cos",
+    "dow_sin",
+    "dow_cos"
+  ],
+  "classes": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "validation_metrics": {
+    "accuracy": 0.864290610006854,
+    "macro_f1": 0.7536974906504244,
+    "trainable_parameters": 8676,
+    "training_seconds": 14.05662349399995,
+    "inference_ms_per_window": 0.10842164770389642
+  },
+  "selection_metric": "validation_macro_f1",
+  "stopping_rule": "EarlyStopping(monitor=val_loss, patience=4, restore_best_weights=True)"
+}

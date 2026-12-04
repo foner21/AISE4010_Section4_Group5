@@ -1,0 +1,52 @@
+{
+  "selection_basis": "validation_macro_f1_only",
+  "primary_horizon": 2,
+  "lookback": 20,
+  "train_raw_rows": 2430,
+  "validation_raw_rows": 2026,
+  "selected_neural_model": "TCN (HPO selected)",
+  "best_overall_baseline": "Persistence",
+  "models_and_validation_macro_f1": {
+    "Persistence": 0.9899103427981154,
+    "TCN (HPO selected)": 0.8675468266523043,
+    "Transformer (HPO selected)": 0.8599984395495331,
+    "CNN (HPO selected)": 0.8283579305300617,
+    "Random forest": 0.8191375858205453,
+    "LSTM": 0.794378141097241,
+    "CNN": 0.7881657372311257,
+    "MLP": 0.7602190340043429,
+    "TCN": 0.7550648455850708,
+    "SimpleRNN (HPO selected)": 0.7536974906504244,
+    "GRU": 0.6813094951939647,
+    "RNN": 0.6670805185846298,
+    "Majority": 0.19141285956006768
+  },
+  "test_scores_available_at_selection": false,
+  "class_labels": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "feature_columns": [
+    "S1_Temp",
+    "S2_Temp",
+    "S3_Temp",
+    "S4_Temp",
+    "S1_Light",
+    "S2_Light",
+    "S3_Light",
+    "S4_Light",
+    "S1_Sound",
+    "S2_Sound",
+    "S3_Sound",
+    "S4_Sound",
+    "S5_CO2",
+    "S6_PIR",
+    "S7_PIR",
+    "hour_sin",
+    "hour_cos",
+    "dow_sin",
+    "dow_cos"
+  ]
+}
