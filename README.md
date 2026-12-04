@@ -1,14 +1,62 @@
 # AISE4010_Section4_Group5
 
-# Project Overview 
+## Project Overview 
 
-# Dataset 
+## Dataset 
 
-# Models Implemented 
+## Models Implemented 
+The project compares traditional machine-learning baselines with deep-learning architectures for four-class room occupancy forecasting.
 
-# Environment and Dependencies 
+Model
 
-# How to run the Project 
+Description
+
+Majority Baseline- Always predicts the most frequent training class.
+
+Persistence Baseline- Assumes future occupancy equals the most recently observed occupancy.
+
+Random Forest- Uses an ensemble of decision trees to classify occupancy from historical features.
+
+MLP- Fully connected neural network using flattened time-series windows.
+
+CNN- Uses 1D convolutions to identify local temporal patterns.
+
+SimpleRNN- Uses recurrent hidden states to model sequential dependencies.
+
+LSTM- Uses gated memory to capture temporal dependencies.
+
+GRU- Uses a simplified gated recurrent architecture.
+
+TCN- Uses causal, dilated convolutions and residual connections.
+
+Transformer- Uses self-attention and positional embeddings to model temporal relationships.
+
+Hyperparameter optimization was performed for selected architectures, including CNN, SimpleRNN, TCN and Transformer.
+
+Additional experiments investigated forecasting-horizon sensitivity, sensor ablation and model robustness.
+## Environment and Dependencies 
+The project was developed in Google Colab using Python, TensorFlow/Keras and standard scientific computing libraries. GPU acceleration is recommended for training deep-learning models.
+
+Main dependencies:
+
+tensorflow — Neural-network implementation and training.
+
+numpy — Numerical operations and array processing.
+
+pandas — Data loading, processing and analysis.
+
+scikit-learn — Preprocessing, Random Forest and evaluation metrics.
+
+matplotlib and seaborn — Data visualization and performance plots.
+
+joblib — Saving and restoring preprocessing objects and traditional models.
+
+Additional Python standard-library modules support data downloading, file management, timing and reproducibility.
+
+Setup: Install the required libraries using Cell 6 or the repository's requirements.txt file. The notebook also supports Google Drive for persistent model checkpoints.
+
+The exact package versions are  recorded in requirements.txt to support reproducibility.
+## How to run the Project 
 ### Running the Project
 
 1. **Clone or download this GitHub repository.**
@@ -83,17 +131,40 @@
 - **Reproducibility:** The submitted notebook contains executed outputs, model comparisons and figures supporting the reported conclusions.
 
 **Note on cell numbering:** The references above use one-based cell positions in `aise4010_section4group5_demo-8.ipynb`, counting both Markdown and code cells. Cell numbers may change when cells are inserted, deleted or reorganized. The final GitHub notebook should be checked against these references before submission.
-# Experiment Configuration 
+## Experiment Configuration 
 
-# Checkpoints and Reproducibility 
+The primary forecasting task predicts `Room_Occupancy_Count` (classes 0–3) using historical sensor measurements and previous occupancy counts.
+
+| Parameter                     | Configuration                              |
+| ----------------------------- | ------------------------------------------ |
+| Dataset                       | UCI Room Occupancy Estimation              |
+| Observations                  | 10,129                                     |
+| Native sampling interval      | Approximately 30 seconds                   |
+| Lookback                      | 20 observations (approximately 10 minutes) |
+| Forecast horizon              | 2 observations (approximately 1 minute)    |
+| Input shape                   | (20 timesteps, 20 features)                |
+| Random seed                   | 42 for primary experiments                 |
+| Maximum allowed timestamp gap | 35 seconds                                 |
+| Primary evaluation metric     | Macro-F1                                   |
+| Additional metrics            | Accuracy and balanced accuracy             |
+
+**Data splitting:** Chronological splitting was used to prevent temporal leakage. The initial 60/20/20 split resulted in validation windows containing only the empty-room class. The revised experiment therefore used the first 30% of the development data for training and the next 25% for validation, leaving the remaining development observations unused. The final 20% of the complete dataset was reserved for testing.
+
+**Preprocessing:** Missing values were handled using training-fitted median imputation. Sensor and calendar features were standardized using training-fitted statistics. Cyclic calendar features were added, and the unverified CO₂ slope feature was excluded to reduce potential data leakage.
+
+**Model evaluation:** Models were trained and compared using consistent input windows, prediction horizons and validation metrics. Hyperparameters were selected using validation macro-F1.
+
+**Stage 3 experiments:** Forecast horizons of approximately 1, 5, 10 and 20 minutes were evaluated separately. Sensor-ablation experiments examined the contribution of different feature groups, with repeated random seeds used to assess performance variability.
+
+## Checkpoints and Reproducibility 
 
 
-# Results and Findings 
+## Results and Findings 
 
-# Repository Structure 
+## Repository Structure 
 
-# Group Contributions 
+## Group Contributions 
 
-# Final Github Commit 
+## Final Github Commit 
 
-# References 
+## References 
