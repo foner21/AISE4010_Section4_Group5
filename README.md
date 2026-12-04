@@ -157,6 +157,39 @@ The primary forecasting task predicts `Room_Occupancy_Count` (classes 0–3) usi
 **Stage 3 experiments:** Forecast horizons of approximately 1, 5, 10 and 20 minutes were evaluated separately. Sensor-ablation experiments examined the contribution of different feature groups, with repeated random seeds used to assess performance variability.
 
 ## Checkpoints and Reproducibility 
+## 7. Checkpoints and Reproducibility
+
+To support reproducibility and avoid unnecessary retraining, trained models, preprocessing objects and experimental results are saved in the repository's `checkpoints/` directory.
+
+### Model Checkpoints
+
+The project uses TensorFlow/Keras (`.keras`) for neural-network checkpoints and `joblib` (`.joblib`) for preprocessing objects.
+
+Key artifacts include the optimized CNN, SimpleRNN, TCN and Transformer models, fitted preprocessing objects, saved training and validation arrays, hyperparameter configurations and experimental results.
+
+### Reproducing Results
+
+1. Clone or download the GitHub repository, including the `checkpoints/` directory.
+2. Install the dependencies specified in `requirements.txt`.
+3. Open the main notebook in Google Colab.
+4. Execute the setup, data-loading and preprocessing cells.
+5. Load the saved model checkpoints from the repository's `checkpoints/` directory instead of repeating completed training and hyperparameter searches.
+6. Execute the evaluation and visualization cells to reproduce the reported results.
+7. Run the checkpoint smoke tests to verify that the saved models load successfully and generate valid predictions.
+
+The notebook also supports Google Drive for persistent checkpoint storage during development. Users reproducing the project from GitHub should configure the checkpoint path to point to the cloned repository.
+
+### Reproducibility Measures
+
+- **Random seeds:** Seed 42 was used for primary experiments, with additional seeds used for robustness analysis.
+- **Leakage prevention:** Chronological splitting, training-only preprocessing and gap-aware window generation.
+- **Hyperparameter optimization:** Model configurations selected using validation macro-F1.
+- **Early stopping:** Validation-loss monitoring and restoration of the best model weights.
+- **Experiment tracking:** Saved configurations, model checkpoints and experimental results.
+- **Verification:** Checkpoint smoke tests confirm that models can be reloaded without retraining.
+
+The submitted notebook retains executed outputs and the repository includes a `requirements.txt` file documenting the software dependencies.
+
 
 
 ## Results and Findings 
