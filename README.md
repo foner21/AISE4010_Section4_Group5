@@ -1,9 +1,59 @@
 # AISE4010_Section4_Group5
 
 ## Project Overview 
+This project investigates the use of machine learning and deep learning for multivariate time-series room occupancy forecasting. The objective is to predict the number of people occupying a room (0–3 occupants) using historical environmental sensor measurements, previous occupancy observations and time-based features.
 
-## Dataset 
+Accurate occupancy forecasting has potential applications in smart-building management, particularly in optimizing heating, ventilation, air conditioning (HVAC) and lighting systems to improve energy efficiency and resource utilization.
 
+The project compares traditional baselines, including majority-class prediction and persistence, against Random Forest, MLP, CNN, SimpleRNN, LSTM, GRU, TCN and Transformer architectures.
+
+A central challenge identified during development was the exceptionally strong performance of the persistence baseline, attributable to the limited number of occupancy changes over short forecasting horizons.
+
+To investigate this limitation, Stage 3 introduced a Transformer model and explored three areas:
+
+Model architecture: Evaluating whether a Transformer could outperform previously optimized models.
+
+Forecast-horizon sensitivity: Investigating whether longer prediction horizons reduced persistence's advantage.
+
+Sensor ablation and robustness: Examining how individual sensor groups and simulated sensor failures influenced forecasting performance.
+
+Models were evaluated using accuracy, macro-F1 and balanced accuracy, with emphasis on class imbalance, temporal generalization and reproducibility.
+
+##  Dataset
+
+The project uses the [UCI Room Occupancy Estimation dataset](https://archive.ics.uci.edu/dataset/864/room+occupancy+estimation), containing **10,129 observations and 19 original columns** collected between December 22, 2017, and January 11, 2018.
+
+The dataset contains environmental measurements from multiple sensors:
+
+| Feature group | Description |
+|---|---|
+| Temperature | Four temperature sensors (`S1_Temp`–`S4_Temp`) |
+| Light | Four light sensors (`S1_Light`–`S4_Light`) |
+| Sound | Four sound sensors (`S1_Sound`–`S4_Sound`) |
+| CO₂ | Carbon dioxide measurement (`S5_CO2`) |
+| Motion | Two passive infrared sensors (`S6_PIR`, `S7_PIR`) |
+| Historical occupancy | Previous values of `Room_Occupancy_Count` |
+| Calendar features | Cyclic hour-of-day and day-of-week representations |
+
+The target variable, `Room_Occupancy_Count`, represents four occupancy classes: 0, 1, 2 and 3 people.
+
+### Data Characteristics and Preprocessing
+
+The dataset was recorded at approximately 30–31-second intervals but contains substantial temporal gaps. Consequently, sliding windows crossing timestamp intervals exceeding 35 seconds were excluded.
+
+The original dataset exhibited significant class imbalance, with approximately **81.23% of observations representing an unoccupied room**.
+
+To prepare the data for supervised forecasting:
+
+- Chronological splitting was applied to avoid temporal leakage.
+- Missing-feature imputation and standardization were fitted using training data only.
+- The derived `S5_CO2_Slope` feature was excluded because its calculation could not be verified as strictly past-dependent.
+- Cyclic calendar features and historical occupancy counts were included.
+- A **20-observation lookback** (approximately 10 minutes) and **two-observation forecasting horizon** (approximately one minute) were used for the primary experiments.
+
+Each final input window had dimensions **(20 timesteps, 20 features)**.
+
+The resulting primary experiment contained 1,636 training windows and 1,459 validation windows. A separate held-out test period was reserved for final evaluation.
 ## Models Implemented 
 The project compares traditional machine-learning baselines with deep-learning architectures for four-class room occupancy forecasting.
 
