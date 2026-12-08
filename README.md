@@ -122,20 +122,20 @@ The exact package versions are  recorded in requirements.txt to support reproduc
 4. **Initialize the project and configure storage (Cells 6–9).**
    - **Cell 6:** Clone or locate the repository 
    - **Cell 7:** Import libraries and configure forecasting parameters, random seeds and execution settings.
-   - **Cell 8:** Configure permanent checkpoint storage in Google Drive.
+   - **Cell 8:** Configuration, seeds and forecasting parameters
    - **Cell 9:** Define the backup function used to preserve model checkpoints and experimental outputs.
 
 5. **Load and inspect the dataset (Cells 10–15).**
-   - **Cell 10:** Download the UCI Room Occupancy Estimation dataset or load a locally available copy.
-   - **Cell 11:** Load the dataset, inspect its columns and construct timestamps.
-   - **Cells 13–15:** Perform the timestamp audit, inspect missing values and duplicates, and clean the data.
+   - **Cell 11:** Download the UCI Room Occupancy Estimation dataset or load a locally available copy.
+   - **Cell 12:** Load the dataset, inspect its columns and construct timestamps.
+   - **Cells 15-16:** Perform the timestamp audit, inspect missing values and duplicates, and clean the data.
 
 6. **Prepare the forecasting dataset (Cells 26–36).**
-   - **Cells 27–30:** Examine the original chronological split and investigate class coverage.
+   - **Cells 31-32:** Examine the original chronological split and investigate class coverage.
    - **Cell 31:** Apply the revised chronological training and validation split.
-   - **Cell 33:** Perform training-only imputation, feature engineering and standardization.
-   - **Cell 35:** Generate gap-aware sliding windows using a 20-observation lookback and two-observation forecasting horizon.
-   - **Cell 36:** Verify the resulting window shapes and occupancy-class distributions.
+   - **Cell 34:** Perform training-only imputation, feature engineering and standardization.
+   - **Cell 36:** Generate gap-aware sliding windows using a 20-observation lookback and two-observation forecasting horizon.
+   - **Cell 37:** Verify the resulting window shapes and occupancy-class distributions.
 
 7. **Train or restore the forecasting models.**
 
@@ -143,19 +143,23 @@ The exact package versions are  recorded in requirements.txt to support reproduc
 
    | Model or experiment | Cell(s) |
    |---|---|
-   | Traditional baselines and Random Forest | 39 |
-   | MLP and CNN | 47 |
-   | CNN hyperparameter optimization | 52 |
-   | SimpleRNN, LSTM and GRU | 57 |
-   | SimpleRNN hyperparameter optimization | 59 |
-   | TCN architecture and training | 63–66 |
-   | TCN hyperparameter optimization | 71–72 |
-   | Transformer implementation | 100–104 |
-   | Transformer hyperparameter optimization | 108–109 |
+   | Traditional baselines and Random Forest | 40 |
+   | MLP and CNN | 48 |
+   | CNN hyperparameter optimization | 53 |
+   | SimpleRNN, LSTM and GRU | 58 |
+   | SimpleRNN hyperparameter optimization | 60 |
+   | TCN architecture and training | 64-65 |
+   | TCN hyperparameter optimization | 72-73 |
+   | RNN and TCN comparison | 77 |
+   | Forecast Horizon analysis | 91-97 |
+   | Transformer implementation | 100–119 |
+   | Sensor ablation | 122-144|
+   | Restore models and validation comparison | 146-147|
+   |Final-test evaluation and reporting | 149-150 | 
 
    Where saved checkpoints are available, restore the trained models instead of repeating computationally expensive training. Model-saving and checkpoint-verification procedures are demonstrated in **Cells 76–77**. Use the recovery section if running a notebook version that includes it.
 
-8. **Reproduce the Stage 3 experiments.**
+9. **Reproduce the Stage 3 experiments.**
    - **Cells 89–96:** Forecast-horizon sensitivity analysis, comparing approximately 1-, 5-, 10- and 20-minute forecasts.
    - **Cells 101–102:** Transformer causality verification.
    - **Cells 110–111:** Transformer architecture ablation experiments.
@@ -163,7 +167,7 @@ The exact package versions are  recorded in requirements.txt to support reproduc
 
    These experiments use training and validation data. Some involve additional model training, so users may consult the preserved notebook outputs or saved result files when full retraining is unnecessary.
 
-9. **Review the model comparisons and experimental findings.**
+10. **Review the model comparisons and experimental findings.**
    - **Cell 84:** Stage 2 model comparison.
    - **Cell 96:** Forecast-horizon results.
    - **Cell 115:** Preliminary Transformer comparison.
@@ -242,9 +246,13 @@ The submitted notebook retains executed outputs and the repository includes a `r
 
 The dataset is publicly available from the [UCI Machine Learning Repository — Room Occupancy Estimation](https://archive.ics.uci.edu/dataset/864/room+occupancy+estimation).
 
-The notebook contains the code necessary to retrieve and preprocess the dataset. Users should execute the repository setup and data-loading cells before proceeding with model evaluation.
+The notebook automatically retrieves the dataset during **Cell 11**. It checks for the following relative file path:
 
-If automatic downloading is unavailable, download the dataset manually and place it in the location specified by the notebook's data-loading configuration.
+`data/Occupancy_Estimation.csv`
+
+If the dataset is unavailable at this location, the notebook attempts to restore a saved copy from `checkpoints/` or download it from the UCI repository.
+
+For manual setup, download the dataset from UCI, extract `Occupancy_Estimation.csv`, and place it in the repository's `data/` directory.
 
 Refer to `data/README.md` for additional dataset information and setup instructions.
 
