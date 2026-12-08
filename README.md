@@ -247,7 +247,7 @@ The notebook contains the code necessary to retrieve and preprocess the dataset.
 
 If automatic downloading is unavailable, download the dataset manually and place it in the location specified by the notebook's data-loading configuration.
 
-Refer to `data/README.md` for additional dataset information and setup instructions.
+Refer to `dataset/README.md` for additional dataset information and setup instructions.
 
 ### Expected Runtime
 
