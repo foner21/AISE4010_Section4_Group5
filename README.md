@@ -207,7 +207,6 @@ The primary forecasting task predicts `Room_Occupancy_Count` (classes 0–3) usi
 **Stage 3 experiments:** Forecast horizons of approximately 1, 5, 10 and 20 minutes were evaluated separately. Sensor-ablation experiments examined the contribution of different feature groups, with repeated random seeds used to assess performance variability.
 
 ## Checkpoints and Reproducibility 
-## 7. Checkpoints and Reproducibility
 
 To support reproducibility and avoid unnecessary retraining, trained models, preprocessing objects and experimental results are saved in the repository's `checkpoints/` directory.
 
