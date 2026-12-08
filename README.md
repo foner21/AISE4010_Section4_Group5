@@ -227,7 +227,6 @@ Key artifacts include the optimized CNN, SimpleRNN, TCN and Transformer models, 
 6. Execute the evaluation and visualization cells to reproduce the reported results.
 7. Run the checkpoint smoke tests to verify that the saved models load successfully and generate valid predictions.
 
-The notebook also supports Google Drive for persistent checkpoint storage during development. Users reproducing the project from GitHub should configure the checkpoint path to point to the cloned repository.
 
 ### Reproducibility Measures
 
@@ -240,14 +239,24 @@ The notebook also supports Google Drive for persistent checkpoint storage during
 
 The submitted notebook retains executed outputs and the repository includes a `requirements.txt` file documenting the software dependencies.
 
+### Data Download and Placement
 
+The dataset is publicly available from the [UCI Machine Learning Repository — Room Occupancy Estimation](https://archive.ics.uci.edu/dataset/864/room+occupancy+estimation).
 
-## Results and Findings 
+The notebook contains the code necessary to retrieve and preprocess the dataset. Users should execute the repository setup and data-loading cells before proceeding with model evaluation.
 
-## Repository Structure 
+If automatic downloading is unavailable, download the dataset manually and place it in the location specified by the notebook's data-loading configuration.
 
-## Group Contributions 
+Refer to `data/README.md` for additional dataset information and setup instructions.
+
+### Expected Runtime
+
+Execution time depends on the selected Colab runtime and whether saved checkpoints are used.
+
+- **Checkpoint-based execution:** Restores previously trained models and reproduces available results without repeating hyperparameter optimization.
+Takes 20 minutes 
+- **Full execution:** Includes training, hyperparameter searches and additional analysis, requiring substantially more computation.
+Takes 48 minutes 
 
 ## Final Github Commit 
 
-## References 
