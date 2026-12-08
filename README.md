@@ -115,12 +115,12 @@ The exact package versions are  recorded in requirements.txt to support reproduc
    - Open `AISE4010_Project_Group5.ipynb`.
    - Select a Python 3 runtime, preferably with GPU acceleration for neural-network training.
 
-3. **Install dependencies (Cell 6).**
+3. **Install dependencies (Cell 7).**
    - Execute Cell 6 to install the required Python libraries.
    - Alternatively, install the dependencies listed in `requirements.txt`.
 
-4. **Initialize the project and configure storage (Cells 2, 7–9).**
-   - **Cell 2:** Mount Google Drive and access the project directory.
+4. **Initialize the project and configure storage (Cells 6–9).**
+   - **Cell 6:** Clone or locate the repository 
    - **Cell 7:** Import libraries and configure forecasting parameters, random seeds and execution settings.
    - **Cell 8:** Configure permanent checkpoint storage in Google Drive.
    - **Cell 9:** Define the backup function used to preserve model checkpoints and experimental outputs.
@@ -176,8 +176,8 @@ The exact package versions are  recorded in requirements.txt to support reproduc
 - **Training time:** Full neural-network training and grid searches may take considerable time and memory, depending on the available hardware.
 - **Checkpoints:** Saved `.keras` models and preprocessing files can be used to restore previously trained models without rerunning their training procedures.
 - **Google Drive:** The notebook uses Google Drive for persistent checkpoints. Users must configure an accessible checkpoint location and update any account-specific paths before execution.
-- **Data leakage prevention:** The project uses chronological data splitting, training-only preprocessing and gap-aware window generation. Hyperparameter selection is performed using validation data.
-- **Final testing:** The held-out test set is reserved for the final evaluation and must not be used for hyperparameter optimization.
+- **Data leakage prevention:** The project uses chronological data splitting, training-only preprocessing and gap-aware window generation. Hyper parameter selection is performed using validation data.
+- **Final testing:** The final testing was completed and its archived results are available.
 - **Reproducibility:** The submitted notebook contains executed outputs, model comparisons and figures supporting the reported conclusions.
 
 **Note on cell numbering:** The references above use one-based cell positions in `aise4010_section4group5_demo-8.ipynb`, counting both Markdown and code cells. Cell numbers may change when cells are inserted, deleted or reorganized. The final GitHub notebook should be checked against these references before submission.
@@ -247,7 +247,7 @@ The notebook contains the code necessary to retrieve and preprocess the dataset.
 
 If automatic downloading is unavailable, download the dataset manually and place it in the location specified by the notebook's data-loading configuration.
 
-Refer to `dataset/README.md` for additional dataset information and setup instructions.
+Refer to `data/README.md` for additional dataset information and setup instructions.
 
 ### Expected Runtime
 
