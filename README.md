@@ -116,7 +116,7 @@ The exact package versions are  recorded in requirements.txt to support reproduc
    - Select a Python 3 runtime, preferably with GPU acceleration for neural-network training.
 
 3. **Install dependencies (Cell 7).**
-   - Execute Cell 6 to install the required Python libraries.
+   - Execute Cell 7 to install the required Python libraries.
    - Alternatively, install the dependencies listed in `requirements.txt`.
 
 4. **Initialize the project and configure storage (Cells 6–9).**
@@ -173,7 +173,6 @@ The exact package versions are  recorded in requirements.txt to support reproduc
    - **Cell 115:** Preliminary Transformer comparison.
    - **Cells 135–143:** Sensor-ablation results, figures, reliability analysis and interpretations.
 
-   The final held-out test comparison should be reviewed in the final evaluation section of the submitted notebook after model configurations have been locked.
 
 ### Important Reproducibility Notes
 
@@ -184,7 +183,7 @@ The exact package versions are  recorded in requirements.txt to support reproduc
 - **Final testing:** The final testing was completed and its archived results are available.
 - **Reproducibility:** The submitted notebook contains executed outputs, model comparisons and figures supporting the reported conclusions.
 
-**Note on cell numbering:** The references above use one-based cell positions in `aise4010_section4group5_demo-8.ipynb`, counting both Markdown and code cells. Cell numbers may change when cells are inserted, deleted or reorganized. The final GitHub notebook should be checked against these references before submission.
+**Note on cell numbering:** The references above use one-based cell positions in `aise4010_section4group5_demo-8.ipynb`, counting both Markdown and code cells. Cell numbers may change when cells are inserted, deleted or reorganized. 
 ## Experiment Configuration 
 
 The primary forecasting task predicts `Room_Occupancy_Count` (classes 0–3) using historical sensor measurements and previous occupancy counts.
