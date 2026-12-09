@@ -19,7 +19,7 @@ Sensor ablation and robustness: Examining how individual sensor groups and simul
 
 Models were evaluated using accuracy, macro-F1 and balanced accuracy, with emphasis on class imbalance, temporal generalization and reproducibility.
 
-** Note: please refer to only this version of the notebook aise4010_section4group5_demo.ipynb 
+** Note: please refer to only this version of the notebook :  aise4010_section4group5_demo.ipynb 
 ##  Dataset
 
 The project uses the [UCI Room Occupancy Estimation dataset](https://archive.ics.uci.edu/dataset/864/room+occupancy+estimation), containing **10,129 observations and 19 original columns** collected between December 22, 2017, and January 11, 2018.
