@@ -202,7 +202,7 @@ The primary forecasting task predicts `Room_Occupancy_Count` (classes 0–3) usi
 | Primary evaluation metric     | Macro-F1                                   |
 | Additional metrics            | Accuracy and balanced accuracy             |
 
-**Data splitting:** Chronological splitting was used to prevent temporal leakage. The initial 60/20/20 split resulted in validation windows containing only the empty-room class. The revised experiment therefore used the first 30% of the development data for training and the next 25% for validation, leaving the remaining development observations unused. The final 20% of the complete dataset was reserved for testing.
+**Data splitting:** Chronological splitting was applied to prevent temporal leakage. The initial 60/20/20 split contained classes 0 and 3 in its raw validation records, but gap-aware window generation retained only class 0 as a validation target. The split was therefore revised using class coverage alone: the first 30% of development records were used for training and the following 25% for validation. The remaining development records were unused, while the final 20% of the full dataset was reserved for held-out testing.
 
 **Preprocessing:** Missing values were handled using training-fitted median imputation. Sensor and calendar features were standardized using training-fitted statistics. Cyclic calendar features were added, and the unverified CO₂ slope feature was excluded to reduce potential data leakage.
 
@@ -266,4 +266,4 @@ Takes 20 minutes
 Takes 48 minutes 
 
 ## Final Github Commit 
-1572ab8b44e5ffc2ab53b606572133ceb9685d90
+8af65a323ecdf47b685a495aca9955b14e9e371b
